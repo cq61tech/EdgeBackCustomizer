@@ -1,38 +1,50 @@
 # EdgeBackCustomizer
 
-LSPosed module for customizing the edge back gesture on AOSP / Pixel System UI (Android 12 and up).
-Built on the libxposed API (102). Needs LSPosed (or Vector) with Zygisk, and root for the
-status and restart helpers.
+<img src="screenshots/logo.png" width="96" alt="EdgeBackCustomizer Logo" />
+
+LSPosed module for customizing the edge back gesture on AOSP / Pixel System UI (Android 12 and up), built on the modern libxposed API (102).
+
+**Website:** https://cq61tech.github.io/EdgeBackCustomizer/
 
 ## Features
 
-- Back pill look: colors (theme or custom HSL), gradient and angle, opacity, glow, roundness,
-  size (uniform, width, height), arrow size and thickness, outline, vertical offset
-- Active zone (bottom percentage), left/right edge switches, edge trigger width
-- Haptic feedback on/off
-- App UI: Material 3 with Monet, accent color, AMOLED mode, floating dock, 18 languages (English, Türkçe, Русский, Deutsch, Français, Español, Italiano, Português, Nederlands, Polski, Українська, العربية, हिन्दी, Bahasa Indonesia, 日本語, 한국어, 简体中文, Tiếng Việt),
-  custom fonts, settings backup and restore
+- **Back Pill Appearance:** Theme or custom HSL colors, dual-color gradients with angle control, opacity, outer glow, corner roundness, outline stroke, vertical offset, and independent size / width / height scaling.
+- **Arrow Styling:** Adjustable arrow size and stroke thickness.
+- **Gesture Zones & Haptics:** Active zone height (bottom percentage), independent left/right edge toggles, edge trigger width, and haptic feedback toggle.
+- **Companion App:** Material 3 with Monet dynamic colors, custom accent color, AMOLED dark mode, floating dock, custom `.ttf`/`.otf` font import, JSON backup/restore, and 18 languages.
+
+## Requirements
+
+- Android 12 or newer (AOSP / Pixel System UI)
+- Root (Magisk or KernelSU) with Zygisk
+- LSPosed or Vector supporting libxposed API 102
 
 ## Setup
 
-1. Install the APK and enable the module in LSPosed.
-2. In the module's scope tick **System UI** and **EdgeBackCustomizer**.
-3. Restart System UI (button in the app) or reboot.
+1. Install the APK and enable **EdgeBackCustomizer** in LSPosed.
+2. In the module's scope, tick **System UI** (`com.android.systemui`) and **EdgeBackCustomizer** (`io.github.cq61tech.edgebackcustomizer`).
+3. Restart System UI using the button inside the app (or reboot).
 
-Reinstalling the app with a different signature clears the scope; builds from this repo use a fixed
-debug key so updates install over each other.
+> Reinstalling the app with a different signature or migrating from the legacy `com.edgeback.customizer` package ID resets the LSPosed scope; re-enable the module after installing v0.8.0+.
+
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/1.png" width="200" alt="Home Screen" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/2.png" width="200" alt="Customize Pill" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/3.png" width="200" alt="Gesture Zones" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/4.png" width="200" alt="Settings" />
+</p>
 
 ## Build
 
-Push to `main` and GitHub Actions produces a shrunk release APK (one universal package for all
-ABIs, the app has no native code of its own). Locally: `gradle :app:assembleRelease` (JDK 17).
+Push to `main` and GitHub Actions compiles a shrunk universal release APK (no native libraries). Locally: `gradle :app:assembleRelease` (JDK 17).
 
-## Fonts
+Rounded variable fonts (Nunito, Quicksand, Fredoka — SIL Open Font License 1.1) are fetched automatically during CI builds from Google Fonts.
 
-The UI can use rounded variable fonts (Nunito, Quicksand, Fredoka). They are licensed under the SIL
-Open Font License 1.1 and are fetched from https://github.com/google/fonts by the workflow into
-`app/src/main/assets/fonts/` (not committed). Your own .ttf/.otf can be imported from
-Settings -> Font.
+## License
 
-The header image in `res/drawable-nodpi/header_sky.jpg` is a placeholder; replace it with one you
-have the rights to.
+MIT License — see [LICENSE](LICENSE).

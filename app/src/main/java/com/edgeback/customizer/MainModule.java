@@ -17,7 +17,7 @@ public class MainModule extends XposedModule {
 
     private static final String TAG = "EBC";
     private static final String SYSTEMUI = "com.android.systemui";
-    private static final String SELF = "com.edgeback.customizer";
+    private static final String SELF = "io.github.cq61tech.edgebackcustomizer";
     private static final File LOG = new File("/data/user/0/com.android.systemui/files/ebc.log");
 
     private static final String GESTURE_PKG = "com.android.systemui.navigationbar.gestural.";

@@ -9,11 +9,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.edgeback.customizer"
+        applicationId = "io.github.cq61tech.edgebackcustomizer"
         minSdk = 31
         targetSdk = 36
-        versionCode = 11
-        versionName = "0.7.0"
+        versionCode = 12
+        versionName = "0.8.0"
         resourceConfigurations += listOf(
             "en", "tr", "ru", "de", "fr", "es", "it", "pt", "nl", "pl", "uk", "ar", "hi", "in", "ja", "ko", "zh-rCN", "vi",
         )

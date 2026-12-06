@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EdgeBackCustomizer - LSPosed Module for Android Edge Back Gesture</title>
+  <meta name="description" content="EdgeBackCustomizer is an open-source LSPosed module (libxposed API 102) for customizing the edge back gesture pill, arrow, active zone, trigger width, and haptics on AOSP / Pixel System UI (Android 12+)." />
+  <meta name="keywords" content="EdgeBackCustomizer, EdgeBackCustomizer APK, Android back gesture LSPosed, custom back arrow Xposed, AOSP edge back pill customizer, Pixel back gesture module, libxposed 102" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://cq61tech.github.io/EdgeBackCustomizer/" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EdgeBackCustomizer - LSPosed Module for Android Edge Back Gesture" />
+  <meta property="og:description" content="Customize the edge back gesture pill, arrow, active zone, edge width, and haptics on AOSP / Pixel System UI (Android 12+)." />
+  <meta property="og:url" content="https://cq61tech.github.io/EdgeBackCustomizer/" />
+  <meta property="og:image" content="https://cq61tech.github.io/EdgeBackCustomizer/assets/img/logo.png" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="EdgeBackCustomizer - LSPosed Module for Android Edge Back Gesture" />
+  <meta name="twitter:description" content="Open-source LSPosed module to restyle the Android edge back gesture pill, arrow, active zones, and haptics." />
+  <meta name="twitter:image" content="https://cq61tech.github.io/EdgeBackCustomizer/assets/img/logo.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "EdgeBackCustomizer",
+    "operatingSystem": "Android 12.0+",
+    "applicationCategory": "UtilitiesApplication",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://cq61tech.github.io/EdgeBackCustomizer/",
+    "downloadUrl": "https://github.com/cq61tech/EdgeBackCustomizer/releases/latest",
+    "image": "https://cq61tech.github.io/EdgeBackCustomizer/assets/img/logo.png",
+    "author": {
+      "@type": "Person",
+      "name": "cq61tech",
+      "url": "https://github.com/cq61tech"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <img src="assets/img/logo.png" alt="EdgeBackCustomizer icon" width="28" height="28" />
+        <span>EdgeBackCustomizer</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#install">Setup</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="glass-btn springable" href="https://github.com/cq61tech/EdgeBackCustomizer" target="_blank" rel="noopener">GitHub</a>
+        <button type="button" id="openLinksBtn" class="glass-btn springable">Links</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-icon-wrap reveal" style="--delay: 40ms">
+        <img src="assets/img/logo.png" alt="EdgeBackCustomizer App Icon" width="96" height="96" />
+      </div>
+
+      <h1 class="reveal" style="--delay: 140ms">EdgeBackCustomizer</h1>
+
+      <p class="hero-sub reveal" style="--delay: 240ms">
+        An open-source LSPosed module (libxposed API 102) that lets you reshape, recolor, and fine-tune the Android edge back gesture on AOSP and Pixel System UI.
+      </p>
+
+      <div class="download-box reveal" style="--delay: 340ms">
+        <div class="download-grid">
+          <a id="dlRelease" class="dl-btn primary springable" href="https://github.com/cq61tech/EdgeBackCustomizer/releases/latest" target="_blank" rel="noopener">
+            <span class="dl-title">Download Universal APK</span>
+            <span id="dlReleaseMeta" class="dl-meta">Latest GitHub release</span>
+          </a>
+
+          <a class="dl-btn secondary springable" href="https://modules.lsposed.org/module/io.github.cq61tech.edgebackcustomizer" target="_blank" rel="noopener">
+            <span class="dl-title">LSPosed Repository</span>
+            <span class="dl-meta">Official Xposed-Modules-Repo listing</span>
+          </a>
+        </div>
+
+        <div class="release-bar">
+          <div class="release-info">
+            <span id="releaseVersion" class="ver-tag">Loading...</span>
+            <span id="releaseDate">Fetching latest release</span>
+          </div>
+          <div class="release-actions">
+            <button type="button" id="openChangelogBtn" class="text-link">Changelog</button>
+            <a class="text-link" href="https://github.com/cq61tech/EdgeBackCustomizer/releases" target="_blank" rel="noopener">All Releases</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-head reveal">
+        <h2>Your back gesture, your signature</h2>
+        <p>Direct System UI hooks for back pill geometry, colors, active edges, and vibration — paired with a Material 3 companion app.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card glass reveal springable" style="--delay: 60ms">
+          <span class="card-kicker">Pill &amp; Colors</span>
+          <h3>HSL, Gradients, Glow &amp; Outline</h3>
+          <p>Use dynamic theme colors or a custom HSL picker, enable dual-color gradients with angle control, adjust opacity, add an outer glow, and draw crisp outlines.</p>
+        </article>
+
+        <article class="card glass reveal springable" style="--delay: 120ms">
+          <span class="card-kicker">Geometry &amp; Arrow</span>
+          <h3>Size, Roundness &amp; Stroke</h3>
+          <p>Scale the pill uniformly or adjust width, height, corner roundness, and vertical offset separately — plus fine-tune arrow size and stroke thickness.</p>
+        </article>
+
+        <article class="card reveal springable" style="--delay: 160ms">
+          <span class="card-kicker">Behavior &amp; Touch</span>
+          <h3>Active Zones &amp; Haptics</h3>
+          <p>Restrict the back gesture to a custom bottom screen percentage, toggle left and right edges independently, widen or tighten edge trigger width, and mute or keep haptics.</p>
+        </article>
+
+        <article class="card reveal springable" style="--delay: 200ms">
+          <span class="card-kicker">Companion App</span>
+          <h3>Material 3, Fonts &amp; Backup</h3>
+          <p>Monet theming, custom accent color, pure AMOLED dark mode, floating dock, custom <code>.ttf</code>/<code>.otf</code> font import, one-tap backup &amp; restore, and launcher icon hide.</p>
+        </article>
+      </div>
+
+      <div class="pill-playground reveal" style="--delay: 100ms">
+        <div class="pill-stage-head">
+          <h3>Interactive Back Pill Preview</h3>
+          <span>Switch edge, shape, or look below</span>
+        </div>
+        <div id="ebcStage" class="ebc-stage" data-edge="left">
+          <span class="ebc-edge-hint" aria-hidden="true"></span>
+          <div id="demoBackPill" class="ebc-pill" data-shape="pill" data-style="gradient">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </div>
+        </div>
+        <div class="pill-controls">
+          <div class="chip-group" role="group" aria-label="Pill shape">
+            <button type="button" class="chip springable active" data-ebc-shape="pill">Pill</button>
+            <button type="button" class="chip springable" data-ebc-shape="squircle">Squircle</button>
+            <button type="button" class="chip springable" data-ebc-shape="tall">Tall</button>
+            <button type="button" class="chip springable" data-ebc-shape="compact">Compact</button>
+          </div>
+          <div class="chip-group" role="group" aria-label="Pill style">
+            <button type="button" class="chip springable active" data-ebc-style="gradient">Gradient</button>
+            <button type="button" class="chip springable" data-ebc-style="monet">Monet</button>
+            <button type="button" class="chip springable" data-ebc-style="neon">Neon Glow</button>
+            <button type="button" class="chip springable" data-ebc-style="glass">Glass</button>
+          </div>
+          <div class="chip-group" role="group" aria-label="Active edge">
+            <button type="button" class="chip springable active" data-ebc-edge="left">Left Edge</button>
+            <button type="button" class="chip springable" data-ebc-edge="right">Right Edge</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="shots-grid reveal" style="--delay: 140ms">
+        <div class="shot-card springable" data-zoom-src="assets/img/1.png" data-zoom-alt="EdgeBackCustomizer Home Screen">
+          <img src="assets/img/1.png" alt="EdgeBackCustomizer screenshot 1" loading="lazy" />
+        </div>
+        <div class="shot-card springable" data-zoom-src="assets/img/2.png" data-zoom-alt="EdgeBackCustomizer Appearance Customization">
+          <img src="assets/img/2.png" alt="EdgeBackCustomizer screenshot 2" loading="lazy" />
+        </div>
+        <div class="shot-card springable" data-zoom-src="assets/img/3.png" data-zoom-alt="EdgeBackCustomizer Gesture Zone Controls">
+          <img src="assets/img/3.png" alt="EdgeBackCustomizer screenshot 3" loading="lazy" />
+        </div>
+        <div class="shot-card springable" data-zoom-src="assets/img/4.png" data-zoom-alt="EdgeBackCustomizer Settings">
+          <img src="assets/img/4.png" alt="EdgeBackCustomizer screenshot 4" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 14px;">
+        <article class="card reveal" style="--delay: 60ms">
+          <h3>18 Languages</h3>
+          <p>English, Türkçe, Русский, Deutsch, Français, Español, Italiano, Português, Nederlands, Polski, Українська, العربية, हिन्दी, Bahasa Indonesia, 日本語, 한국어, 简体中文, and Tiếng Việt.</p>
+        </article>
+        <article class="card reveal" style="--delay: 110ms">
+          <h3>Modern libxposed API</h3>
+          <p>Written cleanly on libxposed API 102 with protective exception handling and zero native binary overhead.</p>
+        </article>
+        <article class="card reveal" style="--delay: 160ms">
+          <h3>Instant Config Sync</h3>
+          <p>Pushes settings straight to System UI via secure global config with a built-in one-tap System UI restart helper.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="compatibility" class="section">
+      <div class="section-head reveal">
+        <h2>Compatibility</h2>
+        <p>Requirements and supported environments.</p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table class="compat-table">
+          <tbody>
+            <tr>
+              <th>Android &amp; ROMs</th>
+              <td><strong>Android 12 and up</strong> (API 31–36) on <strong>Pixel and AOSP-based ROMs</strong> using standard System UI <code>BackPanel</code> / <code>EdgeBackGestureHandler</code>.</td>
+            </tr>
+            <tr>
+              <th>Architectures</th>
+              <td>Single <strong>universal APK</strong> (no native code; runs across ARM, ARM64, and x86/x86_64).</td>
+            </tr>
+            <tr>
+              <th>Framework</th>
+              <td>Root (<strong>Magisk</strong> or <strong>KernelSU</strong>) with Zygisk and <strong>LSPosed / Vector</strong> supporting <strong>libxposed API 102</strong>.</td>
+            </tr>
+            <tr>
+              <th>Package ID</th>
+              <td><code>io.github.cq61tech.edgebackcustomizer</code> (migrated in v0.8.0 for the official Xposed Module Repository).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="section-head reveal">
+        <h2>Setup</h2>
+        <p>Three quick steps to activate the back gesture hooks.</p>
+      </div>
+
+      <ol class="steps reveal">
+        <li>
+          <div>
+            <strong>Install the Universal APK</strong>
+            <span>Download and install the latest release APK from above (or directly through the LSPosed Module Repository).</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Enable Module &amp; Tick Scope</strong>
+            <span>Open LSPosed Manager, enable <strong>EdgeBackCustomizer</strong>, and select <strong>System UI</strong> and <strong>EdgeBackCustomizer</strong> in its scope.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Restart System UI</strong>
+            <span>Open the app, tap <strong>Restart System UI</strong> (or reboot), and customize your back pill live from the Customize tab.</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="section-head reveal">
+        <h2>FAQ</h2>
+        <p>Common questions about scope, OEM ROMs, and upgrading to v0.8.0.</p>
+      </div>
+
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>Why did my LSPosed scope reset after updating to v0.8.0?</summary>
+          <div class="faq-body">Version 0.8.0 migrated the package ID to <code>io.github.cq61tech.edgebackcustomizer</code> for official Xposed Module Repository compliance. Uninstall any legacy <code>com.edgeback.customizer</code> build, install v0.8.0+, and tick System UI + EdgeBackCustomizer again in LSPosed.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Does it work on heavily modified OEM skins like One UI or HyperOS?</summary>
+          <div class="faq-body">EdgeBackCustomizer hooks AOSP / Pixel System UI classes (<code>EdgeBackGestureHandler</code>, <code>BackPanelController</code>, and <code>BackPanel</code>). Devices running standard AOSP / Pixel System UI work out of the box; heavily rewritten OEM gesture implementations may not expose these classes.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why do I need root if LSPosed is already installed?</summary>
+          <div class="faq-body">The hooks themselves run via LSPosed. Root is only used by the companion app to grant <code>WRITE_SECURE_SETTINGS</code> automatically, read device/Zygisk status, and restart System UI with one tap.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I use my own custom font in the app UI?</summary>
+          <div class="faq-body">Yes. Besides the bundled rounded variable fonts (Nunito, Quicksand, Fredoka), you can import any <code>.ttf</code> or <code>.otf</code> font from <strong>Settings &rarr; Font</strong>.</div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 cq61tech &middot; EdgeBackCustomizer</span>
+    <span>MIT License &middot; Open Source</span>
+  </footer>
+
+  <!-- Links Modal -->
+  <div id="linksModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="linksTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="linksTitle">Links</h3>
+        <button type="button" class="close-btn springable" data-close-modal aria-label="Close">&times;</button>
+      </div>
+      <div class="account-list">
+        <a class="account-row springable" href="https://modules.lsposed.org/module/io.github.cq61tech.edgebackcustomizer" target="_blank" rel="noopener">
+          <strong>LSPosed Repo</strong>
+          <span>Official Module Page</span>
+        </a>
+        <a class="account-row springable" href="https://cq61tech.github.io/MyColourfulGesture/" target="_blank" rel="noopener">
+          <strong>MyColourfulGesture</strong>
+          <span>Gesture Pill Module</span>
+        </a>
+        <a class="account-row springable" href="https://cq61tech.github.io/WhatsPosed/" target="_blank" rel="noopener">
+          <strong>WhatsPosed</strong>
+          <span>WhatsApp Xposed Module</span>
+        </a>
+        <a class="account-row springable" href="https://cq61zone.ct.ws" target="_blank" rel="noopener">
+          <strong>cqZONE</strong>
+          <span>Hub</span>
+        </a>
+        <a class="account-row springable" href="https://www.tiktok.com/@cq61tech" target="_blank" rel="noopener">
+          <strong>TikTok</strong>
+          <span>@cq61tech</span>
+        </a>
+        <a class="account-row springable" href="https://t.me/cqgsi" target="_blank" rel="noopener">
+          <strong>cqGSI</strong>
+          <span>Telegram</span>
+        </a>
+        <a class="account-row springable" href="https://chat.whatsapp.com/IU9cQ3ivvQpKicZarAOMXv" target="_blank" rel="noopener">
+          <strong>cq community</strong>
+          <span>WhatsApp</span>
+        </a>
+        <a class="account-row springable" href="https://m.youtube.com/@cq61tech" target="_blank" rel="noopener">
+          <strong>YouTube</strong>
+          <span>@cq61tech</span>
+        </a>
+        <a class="account-row springable" href="https://www.reddit.com/user/cq61tech/?share_id=Q3TTHIVBEbY3tc_PiBrP_/" target="_blank" rel="noopener">
+          <strong>Reddit</strong>
+          <span>u/cq61tech</span>
+        </a>
+        <a class="account-row springable" href="https://github.com/cq61tech/EdgeBackCustomizer" target="_blank" rel="noopener">
+          <strong>GitHub</strong>
+          <span>Source &amp; Issues</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Changelog Modal -->
+  <div id="changelogModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="changelogTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3 id="changelogTitle">Changelog</h3>
+        <button type="button" class="close-btn springable" data-close-modal aria-label="Close">&times;</button>
+      </div>
+      <div id="changelogBody" class="changelog-body">
+        <p>Loading release notes...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop" aria-hidden="true" role="dialog">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

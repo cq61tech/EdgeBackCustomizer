@@ -150,4 +150,5 @@
     <string name="font_imported">Font imported</string>
     <string name="credits_fonts">Fonts: Nunito, Quicksand, Fredoka (SIL Open Font License), downloaded at build time.</string>
     <string name="opt_outline">Outline</string>
+    <string name="module_description">Customize the edge back gesture pill, arrow, active zone, and haptics on AOSP / Pixel System UI (Android 12+).</string>
 </resources>

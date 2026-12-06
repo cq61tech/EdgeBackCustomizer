@@ -3,6 +3,11 @@ name: Build
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'docs/**'
+      - 'screenshots/**'
+      - 'README.md'
+      - 'LICENSE'
   workflow_dispatch:
 
 jobs:

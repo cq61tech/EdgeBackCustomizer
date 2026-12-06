@@ -147,4 +147,5 @@
     <string name="font_imported">Font içe aktarıldı</string>
     <string name="credits_fonts">Yazı tipleri: Nunito, Quicksand, Fredoka (SIL Open Font License), derleme sırasında indirilir.</string>
     <string name="opt_outline">Kontur</string>
+    <string name="module_description">AOSP / Pixel System UI (Android 12+) üzerinde kenardan geri kaydırma göstergesini, oku, aktif alanı ve titreşimi özelleştirin.</string>
 </resources>
