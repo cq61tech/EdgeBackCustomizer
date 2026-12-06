@@ -2,7 +2,7 @@
 
 <img src="screenshots/logo.png" width="96" alt="EdgeBackCustomizer Logo" />
 
-LSPosed module for customizing the edge back gesture on AOSP / Pixel System UI (Android 12 and up), built on the modern libxposed API (102).
+LSPosed module for customizing the edge back gesture on AOSP / Pixel System UI (Android 12–17), built on the modern libxposed API (102).
 
 **Website:** https://cq61tech.github.io/EdgeBackCustomizer/
 
@@ -15,7 +15,7 @@ LSPosed module for customizing the edge back gesture on AOSP / Pixel System UI (
 
 ## Requirements
 
-- Android 12 or newer (AOSP / Pixel System UI)
+- Android 12–17 (API 31+) (AOSP / Pixel System UI)
 - Root (Magisk or KernelSU) with Zygisk
 - LSPosed or Vector supporting libxposed API 102
 
